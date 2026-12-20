@@ -1,0 +1,8 @@
+account_id,type,status,amount_cents
+ACME-01,invoice,posted,1000000
+ACME-01,credit_note,posted,-150000
+ACME-01,invoice,void,200000
+GLOBEX-02,invoice,posted,620000
+GLOBEX-02,chargeback,posted,-75000
+INITECH-03,invoice,posted,530000
+TEST-99,invoice,posted,999900

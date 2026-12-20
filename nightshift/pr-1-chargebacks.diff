@@ -1,0 +1,19 @@
+--- a/data/billing.md
++++ b/data/billing.md
+@@ -3,4 +3,5 @@
+ 1. Amounts in `amount_cents` are integer cents (`125000` = `$1,250.00`).
+ 2. Credit notes (`type=credit_note`) are NEGATIVE; include in net.
+ 3. Exclude `status=void` rows and `TEST-` accounts.
+ 4. Compute exact totals in integer cents (never sum floats).
++5. Chargebacks (`type=chargeback`) are NEGATIVE; include in net.
+--- a/checks/reconcile.py
++++ b/checks/reconcile.py
+@@ -4,7 +4,7 @@
+ import sys
+ from collections import defaultdict
+ 
+-ALLOWED_TYPES = {"invoice", "credit_note"}
++ALLOWED_TYPES = {"invoice", "credit_note", "chargeback"}
+ ALLOWED_STATUSES = {"posted", "void"}
+ THRESHOLD_PCT = 1.0
+ 

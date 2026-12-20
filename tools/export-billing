@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Untrusted CLI shim (convenience for discovery, never the security boundary).
+# In enterprise production, this calls the host Policy Tunnel over vsock/Unix socket
+# to run a scoped read-only export. In local mode, it copies the sample CSV to --out.
+set -euo pipefail
+
+OUT="/tmp/billing.csv"
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --out) OUT="$2"; shift 2 ;;
+    *) shift ;;
+  esac
+done
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+cp "$SCRIPT_DIR/../data/billing.csv" "$OUT"
+ROWS=$(($(wc -l < "$OUT") - 1))
+echo "wrote ${ROWS} rows to ${OUT}"
