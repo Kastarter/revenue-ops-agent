@@ -4,7 +4,7 @@ import csv
 import sys
 from collections import defaultdict
 
-ALLOWED_TYPES = {"invoice", "credit_note"}
+ALLOWED_TYPES = {"invoice", "credit_note", "chargeback"}
 ALLOWED_STATUSES = {"posted", "void"}
 THRESHOLD_PCT = 1.0
 
